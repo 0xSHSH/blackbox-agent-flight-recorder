@@ -1,0 +1,9 @@
+name: Tool Timeout
+fault_mode: tool_timeout
+goal: "What is OpenTelemetry and how does SigNoz use it?"
+expected:
+  run_status: failure
+  error_type: TimeoutError
+  alert: Tool Timeout Alert
+  remediation: switch_to_local_fallback
+  replay_status: success

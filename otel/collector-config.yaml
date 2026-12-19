@@ -1,0 +1,41 @@
+# OpenTelemetry Collector config: receives OTLP from the BlackBox backend and
+# exports traces, metrics and logs to SigNoz.
+# VERIFY AGAINST CURRENT OFFICIAL DOCUMENTATION for the exact SigNoz OTLP
+# ingestion endpoint/port for your installed version.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 100ms          # low latency so the demo shows data almost instantly
+    send_batch_size: 512
+  resourcedetection:
+    detectors: [env, system]
+
+exporters:
+  # SigNoz ingests OTLP directly. When using Foundry's bundled collector this
+  # section is managed for you; this file documents the standalone path.
+  otlp/signoz:
+    endpoint: "${SIGNOZ_OTLP_ENDPOINT}"   # e.g. signoz-otel-collector:4317
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [resourcedetection, batch]
+      exporters: [otlp/signoz]
+    metrics:
+      receivers: [otlp]
+      processors: [resourcedetection, batch]
+      exporters: [otlp/signoz]
+    logs:
+      receivers: [otlp]
+      processors: [resourcedetection, batch]
+      exporters: [otlp/signoz]

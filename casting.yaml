@@ -1,0 +1,25 @@
+# Foundry casting file — installs SigNoz (+ its bundled OTel collector) and the
+# SigNoz MCP server so judges can reproduce the environment with `foundryctl`.
+#
+# Schema verified against the current official reference:
+#   Casting file:  https://github.com/SigNoz/foundry/blob/main/docs/reference/casting-file.md
+#   MCP molding:   https://github.com/SigNoz/foundry/blob/main/docs/concepts/mcp-server.md
+#   compose+MCP:   https://github.com/SigNoz/foundry/tree/main/docs/examples/docker/compose-mcp
+#
+# Generate the deployment and the lock file on the host with:
+#   foundryctl cast -f casting.yaml
+# which writes the rendered compose under ./pours/ and produces casting.yaml.lock
+# with the resolved, pinned image digests.
+apiVersion: v1alpha1
+kind: Installation
+metadata:
+  name: blackbox-signoz
+spec:
+  deployment:
+    mode: docker          # local single-node deployment
+    flavor: compose
+  metastore:
+    kind: sqlite          # embedded metastore — lightweight single-node demo
+  mcp:
+    spec:
+      enabled: true       # deploy the SigNoz MCP server (signoz-mcp on :8000)

@@ -1,0 +1,10 @@
+[project]
+name = "blackbox-backend"
+version = "1.0.0"
+description = "BlackBox — AI Agent Flight Recorder backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["tests"]

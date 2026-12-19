@@ -1,0 +1,41 @@
+# BlackBox application stack. SigNoz + the SigNoz MCP server are installed
+# SEPARATELY via Foundry (`foundryctl cast -f casting.yaml`) so the two
+# lifecycles stay independent, as the hackathon intends. This compose file runs
+# only the BlackBox app (backend + frontend); telemetry is exported straight to
+# the SigNoz-bundled OTel collector on the host (OTLP gRPC :4317).
+#
+# Host endpoints owned by the Foundry SigNoz deployment:
+#   SigNoz UI / apiserver  http://localhost:8080
+#   OTLP gRPC              localhost:4317
+#   OTLP HTTP             localhost:4318
+#   SigNoz MCP server      http://localhost:8000/mcp   (liveness /livez)
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      # Reach the host's Foundry SigNoz + MCP from inside the container.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:4317
+      SIGNOZ_API_URL: http://host.docker.internal:8080
+      MCP_ENDPOINT: http://host.docker.internal:8000/mcp
+      MCP_LIVEZ_URL: http://host.docker.internal:8000/livez
+      DATABASE_URL: sqlite:////data/blackbox.db
+    volumes:
+      - blackbox-data:/data
+    ports:
+      # SigNoz owns host :8080, so publish the BlackBox API on host :8090.
+      - "127.0.0.1:8090:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build: ./frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  blackbox-data:

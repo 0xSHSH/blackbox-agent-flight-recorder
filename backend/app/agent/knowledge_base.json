@@ -1,0 +1,29 @@
+{
+  "documents": [
+    {
+      "id": "doc-otel-1",
+      "topic": "opentelemetry",
+      "text": "OpenTelemetry is a vendor-neutral observability framework providing APIs and SDKs to generate traces, metrics and logs. Traces are made of spans linked by parent-child relationships."
+    },
+    {
+      "id": "doc-signoz-1",
+      "topic": "signoz",
+      "text": "SigNoz is an open-source, OpenTelemetry-native observability platform for traces, metrics and logs with dashboards, alerts and a Query Builder."
+    },
+    {
+      "id": "doc-genai-1",
+      "topic": "genai observability",
+      "text": "GenAI observability instruments LLM calls, tool invocations and retrieval steps using gen_ai.* semantic conventions so agent behaviour can be traced and debugged."
+    },
+    {
+      "id": "doc-sre-1",
+      "topic": "sre",
+      "text": "Site reliability engineering uses MTTD, MTTR and error budgets. Fast root-cause analysis depends on correlating traces, metrics and logs."
+    },
+    {
+      "id": "doc-agent-1",
+      "topic": "ai agents",
+      "text": "AI agents chain planning, retrieval and tool calls. Common failure modes include tool timeouts, infinite loops, token spikes and invalid structured output."
+    }
+  ]
+}

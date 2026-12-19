@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body {
+  background: #0a0b0d;
+  color: #e7e9ee;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #23262d; border-radius: 6px; }
+
+.card { @apply bg-panel border border-line rounded-xl; }
+.badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-accent text-black hover:brightness-110; }
+.btn-ghost { @apply btn border border-line text-gray-200 hover:bg-panel2; }
+.btn-danger { @apply btn bg-danger/15 text-danger border border-danger/40 hover:bg-danger/25; }
+.btn-ok { @apply btn bg-ok/15 text-ok border border-ok/40 hover:bg-ok/25; }
+.mono { @apply font-mono text-[13px]; }
+.grid-bg {
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

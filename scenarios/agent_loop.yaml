@@ -1,0 +1,9 @@
+name: Agent Loop
+fault_mode: agent_loop
+goal: "Explain the common failure modes of AI agents."
+expected:
+  run_status: failure
+  error_type: LoopDetectedError
+  alert: Agent Loop Alert
+  remediation: enforce_max_iterations
+  replay_status: success

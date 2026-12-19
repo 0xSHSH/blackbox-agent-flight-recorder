@@ -1,0 +1,105 @@
+{
+  "title": "BlackBox Agent Reliability Command Center",
+  "description": "Primary dashboard. Build these panels in the SigNoz Query Builder against the metrics below, then export the dashboard JSON here. VERIFY AGAINST CURRENT OFFICIAL DOCUMENTATION for the exact dashboard JSON schema of your SigNoz version.",
+  "panels": [
+    {
+      "title": "Agent Run Success Rate",
+      "signal": "metrics",
+      "metric": "blackbox.agent.runs vs blackbox.agent.failures",
+      "viz": "time_series",
+      "note": "1 - failures/runs. Normal 100%, drops to 0% under fault."
+    },
+    {
+      "title": "End-to-End Run Latency (p95)",
+      "signal": "metrics",
+      "metric": "blackbox.agent.duration",
+      "viz": "time_series",
+      "threshold_ms": 4000,
+      "note": "Spikes to ~5000ms on tool timeout."
+    },
+    {
+      "title": "Failure Count by Fault Type",
+      "signal": "metrics",
+      "metric": "blackbox.agent.failures",
+      "group_by": [
+        "fault_mode",
+        "error"
+      ],
+      "viz": "bar"
+    },
+    {
+      "title": "Tool Latency",
+      "signal": "metrics",
+      "metric": "blackbox.tool.duration",
+      "group_by": [
+        "tool"
+      ],
+      "viz": "time_series"
+    },
+    {
+      "title": "Tool Error Rate",
+      "signal": "metrics",
+      "metric": "blackbox.tool.errors",
+      "viz": "time_series"
+    },
+    {
+      "title": "Loop Iteration Count",
+      "signal": "metrics",
+      "metric": "blackbox.agent.loop_iterations",
+      "viz": "value",
+      "threshold": 2
+    },
+    {
+      "title": "Token Consumption",
+      "signal": "metrics",
+      "metric": "blackbox.llm.input_tokens + blackbox.llm.output_tokens",
+      "viz": "time_series"
+    },
+    {
+      "title": "Incident State (logs)",
+      "signal": "logs",
+      "query": "event_type in (LOOP_DETECTED, REMEDIATION_APPROVED, REPLAY_SUCCEEDED)",
+      "viz": "table"
+    },
+    {
+      "title": "Mean Time To Detect",
+      "signal": "metrics",
+      "metric": "blackbox.incident.mttd",
+      "viz": "value"
+    },
+    {
+      "title": "Mean Time To Diagnose",
+      "signal": "metrics",
+      "metric": "blackbox.incident.diagnosis_duration",
+      "viz": "value"
+    },
+    {
+      "title": "Mean Time To Recover",
+      "signal": "metrics",
+      "metric": "blackbox.incident.recovery_duration",
+      "viz": "value"
+    },
+    {
+      "title": "Replay Success",
+      "signal": "metrics",
+      "metric": "blackbox.replay.success",
+      "viz": "value"
+    },
+    {
+      "title": "Before vs After Latency",
+      "signal": "metrics",
+      "metric": "blackbox.agent.duration",
+      "filter": "is_replay in (true,false)",
+      "group_by": [
+        "is_replay"
+      ],
+      "viz": "bar"
+    },
+    {
+      "title": "Before vs After Error State",
+      "signal": "traces",
+      "query": "blackbox.agent.run status by is_replay",
+      "viz": "table"
+    }
+  ]
+}

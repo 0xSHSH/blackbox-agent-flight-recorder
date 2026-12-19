@@ -1,0 +1,15 @@
+name: Agent Loop Alert
+signal: metric
+metric: blackbox.agent.loop_iterations
+condition: max > 2
+evaluation_window: 1m
+severity: critical
+labels:
+  fault_type: agent_loop
+notification:
+  webhook: http://<host-ip>:8001/api/alerts/signoz   # authenticated BlackBox webhook
+  # Authenticated via the notification-channel header:
+  #   Authorization: Bearer ${ALERT_WEBHOOK_SECRET}
+  # Alert labels MUST propagate run_id + fault_type so the webhook can correlate.
+recovery: max <= 2 for 1m
+dedup: group by run_id

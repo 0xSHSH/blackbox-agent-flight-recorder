@@ -1,0 +1,27 @@
+# ============================================================================
+# casting.yaml.lock — GENERATED FILE. DO NOT EDIT OR HAND-WRITE.
+# ============================================================================
+# This lock is emitted by `foundryctl cast -f casting.yaml` and pins the exact
+# resolved image tags + digests for every component so the deployment is
+# byte-for-byte reproducible.
+#
+# It is intentionally NOT fabricated here: image digests must be resolved by
+# foundryctl against the live registry on the deployment host. Committing a
+# hand-written lock would be misleading and non-reproducible.
+#
+# To generate the real lock on the host (WSL2 + native Docker Engine):
+#
+#   cd blackbox-agent-flight-recorder
+#   foundryctl cast -f casting.yaml        # renders ./pours/ AND writes this lock
+#   git add casting.yaml.lock pours/       # commit the resolved, pinned output
+#
+# After generation this file will contain, for example:
+#   apiVersion: v1alpha1
+#   kind: InstallationLock
+#   resolved:
+#     signoz:        { image: "signoz/signoz:<tag>@sha256:<digest>" }
+#     telemetrystore:{ image: "clickhouse/clickhouse-server:<tag>@sha256:<digest>" }
+#     mcp:           { image: "signoz/signoz-mcp-server:<tag>@sha256:<digest>" }
+#
+# See docs/WINDOWS_WSL2_RUNBOOK.md for the full, verified procedure.
+# ============================================================================
